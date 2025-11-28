@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campo Elias - Consultor SAP & Director TI</title>
+    <meta name="description"
+        content="Portafolio profesional de Campo Elias, Ingeniero de Sistemas con 24 años de experiencia, experto en SAP y Dirección de TI.">
+    <style>
+        /* Variables & Reset */
+        :root {
+            --primary: #0f172a;
+            --secondary: #334155;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-light: #f8fafc;
+            --text-gray: #94a3b8;
+            --bg-light: #ffffff;
+            --bg-off: #f1f5f9;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--primary);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            letter-spacing: -0.05em;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Layout Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.05), transparent 40%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(59, 130, 246, 0.5);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeIn 1s ease-out 0.2s backwards;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--glass);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stat-item h4 {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop') center/cover;
+            opacity: 0.05;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 2.5rem;
+            background: var(--glass);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent);
+        }
+
+        .icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            padding: 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(to bottom, var(--primary), #000);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            background: var(--glass);
+            padding: 3rem;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Booking Section */
+        .booking-container {
+            background: var(--glass);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .calendar-col,
+        .form-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .day-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .day-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .day-btn.active,
+        .day-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .slots-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .slot-btn {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-light);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .slot-btn.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-gray);
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            /* Hide image on mobile for cleaner look or stack it */
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Simple mobile menu hidden for this single-file demo */
+        }
+    </style>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">CE.</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#agenda">Agenda</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-tag">24 Años de Trayectoria</span>
+                <h1>Transformación Digital & Estrategia SAP</h1>
+                <p>Soy <strong>Campo Elias</strong>, Ingeniero de Sistemas y Director de TI. Especialista en Alta
+                    Gerencia y Finanzas. Lidero la innovación tecnológica en el sector manufacturero.</p>
+                <a href="#contacto" class="btn">Hablemos de tu Proyecto</a>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <h4>15+</h4>
+                        <p>Años en SAP</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>10+</h4>
+                        <p>Años Liderando TI</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>S/4</h4>
+                        <p>HANA Expert</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Placeholder image for a professional tech environment -->
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop"
+                    alt="Oficina de Tecnología">
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="about">
+        <div class="container">
+            <h2>Trayectoria Profesional</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Director de Tecnologías de la Información</h3>
+                    <p class="date">Últimos 10 años | Sector Manufactura</p>
+                    <p>Liderazgo de equipos de alto rendimiento, alineación estratégica de TI con los objetivos del
+                        negocio y gestión de presupuesto tecnológico.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Gerente de Proyecto SAP S/4HANA</h3>
+                    <p class="date">Implementación Exitosa</p>
+                    <p>Gestión integral del ciclo de vida del proyecto, desde la planificación hasta el Go-Live,
+                        asegurando la continuidad operativa y la optimización de procesos financieros y logísticos.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Formación Académica</h3>
+                    <p>Ingeniero de Sistemas con Especialización en Alta Gerencia y Gerencia Financiera. Una combinación
+                        única de visión técnica y estratégica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <div class="container">
+            <h2>Mis Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">🚀</div>
+                    <h3>Consultoría SAP</h3>
+                    <p>Asesoría experta en ecosistemas SAP, transiciones a S/4HANA y optimización de módulos existentes
+                        para maximizar el ROI.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">👥</div>
+                    <h3>Liderazgo de Equipos TI</h3>
+                    <p>Formación y gestión de equipos de alto rendimiento. Implementación de metodologías ágiles y
+                        cultura de innovación.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">📈</div>
+                    <h3>Gerencia de Proyectos</h3>
+                    <p>Dirección de proyectos tecnológicos complejos con enfoque en cumplimiento de cronogramas,
+                        presupuestos y calidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="agenda">
+        <div class="container">
+            <h2>Agenda tu Cita</h2>
+            <div class="booking-container">
+                <div class="booking-grid">
+                    <div class="calendar-col">
+                        <h3>1. Selecciona el Día</h3>
+                        <div class="day-selector" id="daySelector">
+                            <!-- JS will populate this -->
+                        </div>
+
+                        <h3 style="margin-top: 1rem;">2. Selecciona la Hora</h3>
+                        <div class="slots-container" id="slotsContainer">
+                            <p style="color: var(--text-gray); grid-column: 1/-1;">Selecciona un día primero</p>
+                        </div>
+                    </div>
+
+                    <div class="form-col">
+                        <h3>3. Tus Datos</h3>
+                        <form id="bookingForm" onsubmit="handleBooking(event)">
+                            <input type="hidden" id="bookingDate">
+                            <input type="hidden" id="bookingTimeStart">
+                            <input type="hidden" id="bookingTimeEnd">
+
+                            <div class="form-group">
+                                <label>Nombre Completo</label>
+                                <input type="text" id="bookingName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="tel" id="bookingPhone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Correo Electrónico</label>
+                                <input type="email" id="bookingEmail" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Observaciones</label>
+                                <textarea id="bookingObs" class="form-control" style="min-height: 80px;"></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Confirmar
+                                Reserva</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2>Contactar</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>¿Listo para innovar?</h3>
+                    <p>Estoy disponible para consultorías, dirección de proyectos y roles de liderazgo estratégico.
+                        Cuéntame qué te motiva a contactarme y cómo puedo aportar valor a tu organización.</p>
+                    <ul style="margin-top: 2rem; color: var(--text-gray);">
+                        <li style="margin-bottom: 1rem;">📍 Disponible para proyectos globales</li>
+                        <li style="margin-bottom: 1rem;">💼 Especialista en Sector Manufactura</li>
+                        <li>✉️ [Tu Correo Aquí]</li>
+                    </ul>
+                </div>
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" class="form-control" required placeholder="nombre@empresa.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="motivation">¿Qué te motiva a contactarme?</label>
+                        <textarea id="motivation" class="form-control" required
+                            placeholder="Me interesa tu experiencia en SAP para..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Campo Elias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Booking Logic
+        const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+        const slots = [
+            { start: '08:00', end: '10:00' },
+            { start: '10:00', end: '12:00' }
+        ];
+
+        function initBooking() {
+            const daySelector = document.getElementById('daySelector');
+
+            // Render Days
+            days.forEach(day => {
+                const btn = document.createElement('button');
+                btn.className = 'day-btn';
+                btn.innerText = day;
+                btn.onclick = (e) => { e.preventDefault(); selectDay(day, btn); };
+                daySelector.appendChild(btn);
+            });
+        }
+
+        function selectDay(day, btnElement) {
+            // Update UI
+            document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            document.getElementById('bookingDate').value = day;
+
+            // Render Slots
+            const slotsContainer = document.getElementById('slotsContainer');
+            slotsContainer.innerHTML = '';
+
+            slots.forEach(slot => {
+                const slotBtn = document.createElement('div');
+                slotBtn.className = 'slot-btn';
+                slotBtn.innerHTML = `<strong>${slot.start} - ${slot.end}</strong>`;
+                slotBtn.onclick = () => selectSlot(slot, slotBtn);
+                slotsContainer.appendChild(slotBtn);
+            });
+        }
+
+        function selectSlot(slot, btnElement) {
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            document.getElementById('bookingTimeStart').value = slot.start;
+            document.getElementById('bookingTimeEnd').value = slot.end;
+        }
+
+        function handleBooking(event) {
+            event.preventDefault();
+
+            const date = document.getElementById('bookingDate').value;
+            const start = document.getElementById('bookingTimeStart').value;
+
+            if (!date || !start) {
+                alert('Por favor selecciona un día y una hora.');
+                return;
+            }
+
+            const data = {
+                fecha: date,
+                horaInicio: start,
+                horaFin: document.getElementById('bookingTimeEnd').value,
+                nombre: document.getElementById('bookingName').value,
+                telefono: document.getElementById('bookingPhone').value,
+                email: document.getElementById('bookingEmail').value,
+                observaciones: document.getElementById('bookingObs').value
+            };
+
+            // Simular guardado en hoja de cálculo (CSV Download)
+            downloadCSV(data);
+
+            alert('¡Cita Registrada! Se ha descargado un archivo con los detalles para tu control.');
+            event.target.reset();
+            document.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
+            document.getElementById('slotsContainer').innerHTML = '<p style="color: var(--text-gray); grid-column: 1/-1;">Selecciona un día primero</p>';
+        }
+
+        function downloadCSV(data) {
+            const csvContent = `Fecha,Hora Inicio,Hora Fin,Nombre,Telefono,Email,Observaciones\n${data.fecha},${data.horaInicio},${data.horaFin},${data.nombre},${data.telefono},${data.email},"${data.observaciones}"`;
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", `reserva_${data.nombre.replace(/\s+/g, '_')}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Initialize
+        initBooking();
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('button');
+            const originalText = btn.innerText;
+
+            btn.innerText = 'Enviando...';
+            btn.style.opacity = '0.7';
+
+            // Simulación de envío
+            setTimeout(() => {
+                btn.innerText = '¡Mensaje Enviado!';
+                btn.style.background = '#10b981'; // Green color
+                event.target.reset();
+
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = '';
+                    btn.style.opacity = '1';
+                }, 3000);
+            }, 1500);
+        }
+
+        // Smooth scroll para navegadores antiguos que no soporten scroll-behavior: smooth en CSS
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
